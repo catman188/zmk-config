@@ -201,10 +201,10 @@
             // | GUI | CTRL | SHFT | LWR | SPC |   | ENT | RSE  | BKSP | ALT | ESC |
 
             bindings = <
-&trans      &trans  &mkp MB2        &kp UP_ARROW  &mkp MB1         &kp PG_UP    &kp N7        &kp N8        &kp N9        &none      &kp N0    &trans
-&caps_word  &trans  &kp LEFT_ARROW  &kp DOWN      &kp RIGHT_ARROW  &kp PG_DN    &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp COMMA  &kp APOS  &kp DEL
-&trans      &trans  &trans          &trans        &trans           &kp INS      &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans     &trans    &trans
-                                    &kp LGUI      &trans           &trans       &trans        &mo 3         &kp N0
+&trans      &trans  &mkp MB2        &kp UP_ARROW  &mkp MB1          &kp PG_UP    &kp PLUS       &kp N7        &kp N8        &kp N9        &kp N0      &trans
+&caps_word  &trans  &kp LEFT_ARROW  &kp DOWN      &kp RIGHT_ARROW   &kp PG_DN    &kp MINUS      &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp APOS    &kp DEL
+&trans      &trans  &none           &trans        &kp K_PLAY_PAUSE  &kp INS      &kp KP_DIVIDE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_DOT  &trans
+                                    &kp LGUI      &trans            &trans       &trans         &mo 3         &kp N0
             >;
         };
 
