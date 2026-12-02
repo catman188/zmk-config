@@ -68,40 +68,6 @@
     combos {
         compatible = "zmk,combos";
 
-        escape {
-            bindings = <&kp ESCAPE>;
-            key-positions = <13 29>;
-        };
-
-        delete {
-            bindings = <&kp DELETE>;
-            key-positions = <15 21>;
-        };
-
-        perc {
-            bindings = <&kp PERCENT>;
-            key-positions = <5 17>;
-            layers = <0>;
-        };
-
-        equal {
-            bindings = <&kp EQUAL>;
-            key-positions = <28 16>;
-            layers = <0>;
-        };
-
-        dollar {
-            bindings = <&kp DOLLAR>;
-            key-positions = <4 16>;
-            layers = <0>;
-        };
-
-        pound {
-            bindings = <&kp POUND>;
-            key-positions = <3 15>;
-            layers = <0>;
-        };
-
         at {
             bindings = <&kp AT>;
             key-positions = <2 14>;
@@ -184,10 +150,10 @@
             // | GUI | CTRL | SHFT | LWR | SPC |   | ENT | RSE  | BKSP | ALT | ESC |
 
             bindings = <
-&kp ESC     &kp Q  &kp W  &kp E     &kp R  &kp T                     &kp Y            &kp U  &kp I         &kp O    &kp P     &kp BACKSPACE
-&kp TAB     &kp A  &kp S  &kp D     &kp F  &kp G                     &kp H            &kp J  &kp K         &kp L    &kp SEMI  &kp RET
-&kp LSHIFT  &kp Z  &kp X  &kp C     &kp V  &kp B                     &kp N            &kp M  &kp COMMA     &kp DOT  &kp FSLH  &kp RSHIFT
-                          &kp LGUI  &mo 1  &mt LEFT_CONTROL SPACE    &mt RCTRL SPACE  &mo 2  &kp LEFT_ALT
+&kp ESC     &kp Q  &kp W             &kp E               &kp R           &kp T               &kp Y      &kp U            &kp I                &kp O              &kp P     &kp BACKSPACE
+&kp TAB     &kp A  &hm LEFT_SHIFT S  &hm LEFT_CONTROL D  &hm LEFT_ALT F  &kp G               &kp H      &hm RIGHT_ALT J  &hm RIGHT_CONTROL K  &hm RIGHT_SHIFT L  &kp SEMI  &kp RET
+&kp LSHIFT  &kp Z  &kp X             &kp C               &kp V           &kp B               &kp N      &kp M            &kp COMMA            &kp DOT            &kp FSLH  &kp RSHIFT
+                                     &kp LGUI            &mo 1           &kp LEFT_CONTROL    &kp SPACE  &mo 2            &kp LEFT_ALT
             >;
         };
 
@@ -201,10 +167,10 @@
             // | GUI | CTRL | SHFT | LWR | SPC |   | ENT | RSE  | BKSP | ALT | ESC |
 
             bindings = <
-&trans      &trans  &mkp MB2        &kp UP_ARROW  &mkp MB1          &kp PG_UP    &kp PLUS       &kp N7        &kp N8        &kp N9        &kp N0      &trans
-&caps_word  &trans  &kp LEFT_ARROW  &kp DOWN      &kp RIGHT_ARROW   &kp PG_DN    &kp MINUS      &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp APOS    &kp DEL
-&trans      &trans  &none           &trans        &kp K_PLAY_PAUSE  &kp INS      &kp KP_DIVIDE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_DOT  &trans
-                                    &kp LGUI      &trans            &trans       &trans         &mo 3         &kp N0
+&none  &none  &mkp MB2        &kp UP_ARROW  &mkp MB1          &kp PG_UP    &kp PLUS       &kp N7        &kp N8        &kp N9        &kp N0      &trans
+&none  &none  &kp LEFT_ARROW  &kp DOWN      &kp RIGHT_ARROW   &kp PG_DN    &kp MINUS      &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp APOS    &kp DEL
+&none  &none  &none           &none         &kp K_PLAY_PAUSE  &kp INS      &kp KP_DIVIDE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_DOT  &trans
+                              &kp LGUI      &trans            &trans       &trans         &mo 3         &kp N0
             >;
         };
 
@@ -218,30 +184,20 @@
             //                    | GUI |     | SPC |   | ENT |     | ALT |
 
             bindings = <
-&trans  &trans  &mkp MB2        &kp UP    &mkp MB1   &trans       &kp TILDE  &kp EQUAL  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp GRAVE  &trans
-&trans  &trans  &kp LEFT_ARROW  &kp DOWN  &kp RIGHT  &kp GRAVE    &kp PLUS   &kp MINUS  &kp LBKT              &kp RBKT               &kp BSLH   &kp APOS
-&trans  &trans  &trans          &trans    &trans     &none        &none      &kp UNDER  &kp LBRC              &kp RBRC               &kp PIPE   &trans
-                                &kp LGUI  &mo 3      &trans       &trans     &trans     &trans
+&trans  &none  &none           &kp UP    &none      &none        &kp TILDE  &kp EQUAL  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp GRAVE  &trans
+&trans  &none  &kp LEFT_ARROW  &kp DOWN  &kp RIGHT  &kp GRAVE    &kp PLUS   &kp MINUS  &kp LBKT              &kp RBKT               &kp BSLH   &kp APOS
+&trans  &none  &none           &none     &none      &none        &kp TILDE  &kp UNDER  &kp LBRC              &kp RBRC               &kp PIPE   &trans
+                               &kp LGUI  &mo 3      &trans       &trans     &trans     &trans
             >;
         };
 
         ADJ {
             display-name = "System";
             bindings = <
-&trans  &kp F9  &kp F10  &kp F11  &kp F12  &kp F5            &bt BT_CLR  &trans      &trans      &trans         &trans       &bt BT_CLR_ALL
+&trans  &kp F9  &kp F10  &kp F11  &kp F12  &kp F5            &bt BT_CLR  &trans      &trans      &trans         &trans       &trans
 &trans  &kp F5  &kp F6   &kp F7   &kp F8   &studio_unlock    &trans      &trans      &trans      &bt BT_DISC 0  &trans       &trans
-&trans  &kp F1  &kp F2   &kp F3   &kp F4   &trans            &to 5       &bt BT_PRV  &bt BT_NXT  &bt BT_SEL 0   &bootloader  &trans
+&trans  &kp F1  &kp F2   &kp F3   &kp F4   &trans            &to 4       &bt BT_PRV  &bt BT_NXT  &bt BT_SEL 0   &bootloader  &trans
                          &trans   &trans   &trans            &trans      &trans      &trans
-            >;
-        };
-
-        EXTRA {
-            display-name = "Extra";
-            bindings = <
-&trans  &trans  &trans          &trans          &trans           &msc SCRL_UP      &trans  &trans     &trans     &trans  &trans  &trans
-&trans  &trans  &trans          &mmv MOVE_UP    &trans           &msc SCRL_DOWN    &trans  &mkp LCLK  &mkp RCLK  &trans  &trans  &trans
-&trans  &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans            &trans  &trans     &trans     &trans  &trans  &trans
-                                &trans          &trans           &trans            &trans  &trans     &trans
             >;
         };
 
@@ -250,8 +206,10 @@
 &kp ESC       &kp Q  &kp W  &kp E    &kp R  &kp T        &kp Y      &kp U   &kp I      &kp O    &kp P     &kp BSPC
 &kp LEFT_ALT  &kp A  &kp S  &kp D    &kp F  &kp G        &kp H      &kp J   &kp K      &kp L    &kp SEMI  &kp RET
 &kp LSHFT     &kp Z  &kp X  &kp C    &kp V  &kp B        &kp N      &kp M   &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
-                            &kp TAB  &mo 6  &kp LCTRL    &kp SPACE  &trans  &kp LGUI
+                            &kp TAB  &mo 5  &kp LCTRL    &kp SPACE  &trans  &kp LGUI
             >;
+
+            label = "Dota2";
         };
 
         DotaAlt {
@@ -261,6 +219,8 @@
 &trans  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0    &to 0   &trans  &trans  &trans  &trans  &trans
                         &trans  &trans  &trans    &trans  &trans  &trans
             >;
+
+            label = "DotaAlt";
         };
     };
 };
